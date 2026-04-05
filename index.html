@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loading...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: black;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        /* Layar loading palsu */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            z-index: 10;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Jumpscreen - muncul tiba-tiba */
+        .jumpscare {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: red;
+            z-index: 20;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .jumpscare img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .jumpscare h1 {
+            position: absolute;
+            color: white;
+            font-size: 50px;
+            text-align: center;
+            text-shadow: 2px 2px 10px black;
+            z-index: 21;
+        }
+        
+        /* Suara pesan error palsu */
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <h2>Loading, please wait...</h2>
+    <p>Verifying connection</p>
+    <p style="font-size: 12px; margin-top: 20px;">Do not close this page</p>
+</div>
+
+<div class="jumpscare" id="jumpscare">
+    <h1>⚠️ SYSTEM ERROR ⚠️</h1>
+    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDhzdWZtbjhqZ3F0Y3J5bWJrb2ZxY3I0bDFxY2J0bGJ0dGZxdHlpdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7abB06u9bNzA8LC8/giphy.gif" alt="SCREAM">
+</div>
+
+<audio id="screamSound">
+    <source src="https://www.myinstants.com/media/sounds/bloody-scream_F_m3Ihf.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Tunggu 2 detik (pura-pura loading)
+    setTimeout(() => {
+        // Sembunyikan loading screen
+        document.getElementById('loadingScreen').style.display = 'none';
+        
+        // Tampilkan jumpscare
+        const jumpscare = document.getElementById('jumpscare');
+        jumpscare.style.display = 'flex';
+        
+        // Putar suara teriakan
+        const audio = document.getElementById('screamSound');
+        audio.play().catch(e => console.log('Audio gak bisa diputar otomatis'));
+        
+        // Bikin layar bergetar (opsional)
+        document.body.style.animation = 'shake 0.5s ease-in-out';
+        
+        // Hapus animasi getar setelah selesai
+        setTimeout(() => {
+            document.body.style.animation = '';
+        }, 500);
+        
+    }, 2000);
+    
+    // Animasi getar
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>
